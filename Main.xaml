@@ -88,7 +88,7 @@
       <AssemblyReference>UiPath.Workflow</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <StateMachine InitialState="{x:Reference __ReferenceID3}" DisplayName="Main" sap:VirtualizedContainerService.HintSize="1426,643" sap2010:WorkflowViewState.IdRef="StateMachine_1">
+  <StateMachine InitialState="{x:Reference __ReferenceID3}" DisplayName="Main" sap:VirtualizedContainerService.HintSize="1364,630" sap2010:WorkflowViewState.IdRef="StateMachine_1">
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -98,7 +98,7 @@
         <av:PointCollection x:Key="ConnectorLocation">620,85 620,135</av:PointCollection>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <State x:Name="__ReferenceID3" DisplayName="Init State" sap:VirtualizedContainerService.HintSize="498,2928" sap2010:WorkflowViewState.IdRef="State_1">
+    <State x:Name="__ReferenceID3" DisplayName="Init State" sap:VirtualizedContainerService.HintSize="498,2927.9999999999995" sap2010:WorkflowViewState.IdRef="State_1">
       <State.Entry>
         <TryCatch DisplayName="Try Catch" sap:VirtualizedContainerService.HintSize="452,2533" sap2010:WorkflowViewState.IdRef="TryCatch_3">
           <TryCatch.Try>
@@ -223,7 +223,7 @@
           </sap:WorkflowViewStateService.ViewState>
           <Transition.Condition>[initOK]</Transition.Condition>
           <Transition.To>
-            <State x:Name="__ReferenceID0" DisplayName="Get Next Row" sap:VirtualizedContainerService.HintSize="458,540" sap2010:WorkflowViewState.IdRef="State_2">
+            <State x:Name="__ReferenceID0" DisplayName="Go to the Next Row" sap:VirtualizedContainerService.HintSize="152,60" sap2010:WorkflowViewState.IdRef="State_2">
               <State.Entry>
                 <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="GetNextRow - Invoke Workflow File (GetNextRow.xaml)" sap:VirtualizedContainerService.HintSize="412,145" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_10" UnSafe="False" WorkflowFileName="GetNextRow.xaml">
                   <ui:InvokeWorkflowFile.Arguments>
@@ -236,7 +236,7 @@
               <sap:WorkflowViewStateService.ViewState>
                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                   <av:Point x:Key="ShapeLocation">265,260</av:Point>
-                  <av:Size x:Key="ShapeSize">150,60</av:Size>
+                  <av:Size x:Key="ShapeSize">152,60</av:Size>
                   <x:Boolean x:Key="IsPinned">False</x:Boolean>
                 </scg:Dictionary>
               </sap:WorkflowViewStateService.ViewState>
@@ -244,58 +244,71 @@
                 <Transition DisplayName="Still Has Items" sap:VirtualizedContainerService.HintSize="450,494" sap2010:WorkflowViewState.IdRef="Transition_5">
                   <sap:WorkflowViewStateService.ViewState>
                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                      <av:PointCollection x:Key="ConnectorLocation">415,287 445,287 445,390 416,390</av:PointCollection>
+                      <av:PointCollection x:Key="ConnectorLocation">417,287 447.00000000000006,287 447.00000000000006,390 407,390</av:PointCollection>
                       <x:Int32 x:Key="SrcConnectionPointIndex">32</x:Int32>
                       <x:Int32 x:Key="DestConnectionPointIndex">36</x:Int32>
                     </scg:Dictionary>
                   </sap:WorkflowViewStateService.ViewState>
                   <Transition.Condition>[hasItem]</Transition.Condition>
                   <Transition.To>
-                    <State x:Name="__ReferenceID2" DisplayName="Update Status" sap:VirtualizedContainerService.HintSize="696,1295" sap2010:WorkflowViewState.IdRef="State_4">
+                    <State x:Name="__ReferenceID2" DisplayName="Update Row's Cost, Order Qty &amp; Sttus" sap:VirtualizedContainerService.HintSize="152,60" sap2010:WorkflowViewState.IdRef="State_4">
                       <State.Entry>
-                        <Sequence sap:VirtualizedContainerService.HintSize="650,928" sap2010:WorkflowViewState.IdRef="Sequence_34">
+                        <Sequence sap:VirtualizedContainerService.HintSize="650,614" sap2010:WorkflowViewState.IdRef="Sequence_34">
+                          <Sequence.Variables>
+                            <Variable x:TypeArguments="x:Int32" Name="orderQty" />
+                          </Sequence.Variables>
                           <sap:WorkflowViewStateService.ViewState>
                             <scg:Dictionary x:TypeArguments="x:String, x:Object">
                               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                             </scg:Dictionary>
                           </sap:WorkflowViewStateService.ViewState>
-                          <Assign DisplayName="Calculate Order Quantity" sap:VirtualizedContainerService.HintSize="616,175" sap2010:WorkflowViewState.IdRef="Assign_29">
-                            <Assign.To>
-                              <OutArgument x:TypeArguments="x:Object">[dtFilteredStock.Rows(rowIndex)("Order Qty")]</OutArgument>
-                            </Assign.To>
-                            <Assign.Value>
-                              <InArgument x:TypeArguments="x:Object">[(CInt(dtFilteredStock.Rows(rowIndex)("ReorderLevel")) * 2) - CInt(dtFilteredStock.Rows(rowIndex)("Qty"))]</InArgument>
-                            </Assign.Value>
-                          </Assign>
-                          <Assign DisplayName="Calculate Cost" sap:VirtualizedContainerService.HintSize="616,175" sap2010:WorkflowViewState.IdRef="Assign_30">
-                            <Assign.To>
-                              <OutArgument x:TypeArguments="x:Object">[dtFilteredStock.Rows(rowIndex)("Cost")]</OutArgument>
-                            </Assign.To>
-                            <Assign.Value>
-                              <InArgument x:TypeArguments="x:Object">[CInt(dtFilteredStock.Rows(rowIndex)("Order Qty")) * CDec(dtFilteredStock.Rows(rowIndex)("UnitCost"))]</InArgument>
-                            </Assign.Value>
-                          </Assign>
                           <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Check-UpdateStatus - Invoke Workflow File (Check-UpdateStatus.xaml)" sap:VirtualizedContainerService.HintSize="616,177" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_13" UnSafe="False" WorkflowFileName="Check-UpdateStatus.xaml">
                             <ui:InvokeWorkflowFile.Arguments>
-                              <InArgument x:TypeArguments="x:Decimal" x:Key="in_Cost">[CDec(dtFilteredStock.Rows(rowIndex)("Cost"))]</InArgument>
+                              <InArgument x:TypeArguments="x:Decimal" x:Key="in_UnitCost">[CDec(dtFilteredStock.Rows(rowIndex)("UnitCost"))]</InArgument>
+                              <InArgument x:TypeArguments="x:Int32" x:Key="in_Qty">[CInt(dtFilteredStock.Rows(rowIndex)("Qty"))]</InArgument>
+                              <InArgument x:TypeArguments="x:Int32" x:Key="in_ReorderLevel">[CInt(dtFilteredStock.Rows(rowIndex)("ReorderLevel"))]</InArgument>
+                              <OutArgument x:TypeArguments="x:Int32" x:Key="out_OrderQty">[orderQty]</OutArgument>
+                              <OutArgument x:TypeArguments="x:Decimal" x:Key="out_Cost">[cost]</OutArgument>
                               <OutArgument x:TypeArguments="x:String" x:Key="out_status">[status]</OutArgument>
                             </ui:InvokeWorkflowFile.Arguments>
                           </ui:InvokeWorkflowFile>
-                          <Assign DisplayName="Update Row's Status" sap:VirtualizedContainerService.HintSize="616,175" sap2010:WorkflowViewState.IdRef="Assign_28">
-                            <Assign.To>
-                              <OutArgument x:TypeArguments="x:Object">[dtFilteredStock.Rows(rowIndex)("Status")]</OutArgument>
-                            </Assign.To>
-                            <Assign.Value>
-                              <InArgument x:TypeArguments="x:Object">[status]</InArgument>
-                            </Assign.Value>
-                          </Assign>
-                          <ui:LogMessage DisplayName="Log Row Status" sap:VirtualizedContainerService.HintSize="616,166" sap2010:WorkflowViewState.IdRef="LogMessage_30" Level="Info" Message="[$&quot;{dtFilteredStock.Rows(rowIndex)(&quot;SKU&quot;).ToString}, order {dtFilteredStock.Rows(rowIndex)(&quot;Order Qty&quot;)} ,cost {dtFilteredStock.Rows(rowIndex)(&quot;Cost&quot;)}, {dtFilteredStock.Rows(rowIndex)(&quot;Status&quot;)}&quot;]" />
+                          <ui:MultipleAssign DisplayName="Update Row's Order Qty, Cost &amp; Status" sap:VirtualizedContainerService.HintSize="616,211" sap2010:WorkflowViewState.IdRef="MultipleAssign_1">
+                            <ui:MultipleAssign.AssignOperations>
+                              <scg:List x:TypeArguments="ui:AssignOperation" Capacity="4">
+                                <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_1">
+                                  <ui:AssignOperation.To>
+                                    <OutArgument x:TypeArguments="x:Object">[dtFilteredStock.Rows(rowIndex)("Order Qty")]</OutArgument>
+                                  </ui:AssignOperation.To>
+                                  <ui:AssignOperation.Value>
+                                    <InArgument x:TypeArguments="x:Object">[orderQty]</InArgument>
+                                  </ui:AssignOperation.Value>
+                                </ui:AssignOperation>
+                                <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_2">
+                                  <ui:AssignOperation.To>
+                                    <OutArgument x:TypeArguments="x:Object">[dtFilteredStock.Rows(rowIndex)("Cost")]</OutArgument>
+                                  </ui:AssignOperation.To>
+                                  <ui:AssignOperation.Value>
+                                    <InArgument x:TypeArguments="x:Object">[cost]</InArgument>
+                                  </ui:AssignOperation.Value>
+                                </ui:AssignOperation>
+                                <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_3">
+                                  <ui:AssignOperation.To>
+                                    <OutArgument x:TypeArguments="x:Object">[dtFilteredStock.Rows(rowIndex)("Status")]</OutArgument>
+                                  </ui:AssignOperation.To>
+                                  <ui:AssignOperation.Value>
+                                    <InArgument x:TypeArguments="x:Object">[status]</InArgument>
+                                  </ui:AssignOperation.Value>
+                                </ui:AssignOperation>
+                              </scg:List>
+                            </ui:MultipleAssign.AssignOperations>
+                          </ui:MultipleAssign>
+                          <ui:LogMessage DisplayName="Log Row's Order Qty, Cost &amp; Status" sap:VirtualizedContainerService.HintSize="616,166" sap2010:WorkflowViewState.IdRef="LogMessage_30" Level="Info" Message="[$&quot;{dtFilteredStock.Rows(rowIndex)(&quot;SKU&quot;).ToString}, order {dtFilteredStock.Rows(rowIndex)(&quot;Order Qty&quot;)} ,cost {dtFilteredStock.Rows(rowIndex)(&quot;Cost&quot;)}, {dtFilteredStock.Rows(rowIndex)(&quot;Status&quot;)}&quot;]" />
                         </Sequence>
                       </State.Entry>
                       <sap:WorkflowViewStateService.ViewState>
                         <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                          <av:Point x:Key="ShapeLocation">265,360</av:Point>
-                          <av:Size x:Key="ShapeSize">151,60</av:Size>
+                          <av:Point x:Key="ShapeLocation">255,360</av:Point>
+                          <av:Size x:Key="ShapeSize">152,60</av:Size>
                           <x:Boolean x:Key="IsPinned">False</x:Boolean>
                         </scg:Dictionary>
                       </sap:WorkflowViewStateService.ViewState>
@@ -303,7 +316,7 @@
                         <Transition DisplayName="Product Handled" sap:VirtualizedContainerService.HintSize="450,494" sap2010:WorkflowViewState.IdRef="Transition_4">
                           <sap:WorkflowViewStateService.ViewState>
                             <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                              <av:PointCollection x:Key="ConnectorLocation">265,387 235,387 235,290 265,290</av:PointCollection>
+                              <av:PointCollection x:Key="ConnectorLocation">255,387 225,387 225,290 265,290</av:PointCollection>
                               <x:Int32 x:Key="SrcConnectionPointIndex">33</x:Int32>
                               <x:Int32 x:Key="DestConnectionPointIndex">37</x:Int32>
                             </scg:Dictionary>
@@ -319,14 +332,14 @@
                 <Transition DisplayName="Finished Items" sap:VirtualizedContainerService.HintSize="450,494" sap2010:WorkflowViewState.IdRef="Transition_6">
                   <sap:WorkflowViewStateService.ViewState>
                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                      <av:PointCollection x:Key="ConnectorLocation">415,272 867.5,272 867.5,400</av:PointCollection>
+                      <av:PointCollection x:Key="ConnectorLocation">417,272 867.5,272 867.5,400</av:PointCollection>
                       <x:Int32 x:Key="SrcConnectionPointIndex">12</x:Int32>
                       <x:Int32 x:Key="DestConnectionPointIndex">10</x:Int32>
                     </scg:Dictionary>
                   </sap:WorkflowViewStateService.ViewState>
                   <Transition.Condition>[Not hasItem]</Transition.Condition>
                   <Transition.To>
-                    <State x:Name="__ReferenceID1" DisplayName="End" sap:VirtualizedContainerService.HintSize="498,708" sap2010:WorkflowViewState.IdRef="State_3" IsFinal="True">
+                    <State x:Name="__ReferenceID1" DisplayName="End of Process" sap:VirtualizedContainerService.HintSize="498,708" sap2010:WorkflowViewState.IdRef="State_3" IsFinal="True">
                       <State.Entry>
                         <If Condition="[initOK]" DisplayName="Check Init Status" sap:VirtualizedContainerService.HintSize="452,593" sap2010:WorkflowViewState.IdRef="If_2">
                           <If.Then>
@@ -389,6 +402,7 @@
     <x:Reference>__ReferenceID1</x:Reference>
     <x:Reference>__ReferenceID2</x:Reference>
     <StateMachine.Variables>
+      <Variable x:TypeArguments="x:Decimal" Name="cost" />
       <Variable x:TypeArguments="x:Int32" Name="lengthOfDt" />
       <Variable x:TypeArguments="x:Boolean" Name="hasItem" />
       <Variable x:TypeArguments="x:Boolean" Name="initOK" />
