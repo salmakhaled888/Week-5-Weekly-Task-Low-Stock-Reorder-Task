@@ -1,16 +1,11 @@
-<Activity mc:Ignorable="sap sap2010" x:Class="GetNextRow" this:GetNextRow.in_dtFilteredStock="[New System.Data.DataTable]" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:this="clr-namespace:" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<Activity mc:Ignorable="sap sap2010" x:Class="GetNextRow" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <x:Members>
     <x:Property Name="out_hasItem" Type="OutArgument(x:Boolean)">
       <x:Property.Attributes>
         <RequiredArgumentAttribute />
       </x:Property.Attributes>
     </x:Property>
-    <x:Property Name="out_stockRow" Type="OutArgument(sd:DataRow)">
-      <x:Property.Attributes>
-        <RequiredArgumentAttribute />
-      </x:Property.Attributes>
-    </x:Property>
-    <x:Property Name="in_dtFilteredStock" Type="InArgument(sd:DataTable)">
+    <x:Property Name="in_LengthOfDt" Type="InArgument(x:Int32)">
       <x:Property.Attributes>
         <RequiredArgumentAttribute />
       </x:Property.Attributes>
@@ -112,7 +107,7 @@
       <AssemblyReference>UiPath.NPOI.Core</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="GetNextRow" sap:VirtualizedContainerService.HintSize="1216,1459" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="GetNextRow" sap:VirtualizedContainerService.HintSize="1420,1284" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -126,8 +121,7 @@
         <InArgument x:TypeArguments="x:Int32">[io_rowIndex + 1]</InArgument>
       </Assign.Value>
     </Assign>
-    <ui:LogMessage DisplayName="Mark Start of Workflow" sap:VirtualizedContainerService.HintSize="452,175" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[$&quot;Going to Row {io_rowIndex}&quot;]" />
-    <If Condition="[io_rowIndex &lt;= in_dtFilteredStock.Rows.Count - 1]" DisplayName="Check Row Index" sap:VirtualizedContainerService.HintSize="452,1086" sap2010:WorkflowViewState.IdRef="If_1">
+    <If Condition="[io_rowIndex &lt;= in_LengthOfDt - 1]" DisplayName="Check Row Index" sap:VirtualizedContainerService.HintSize="452,1086" sap2010:WorkflowViewState.IdRef="If_1">
       <If.Then>
         <Sequence DisplayName="Row Index is Within Range" sap:VirtualizedContainerService.HintSize="450,462" sap2010:WorkflowViewState.IdRef="Sequence_2">
           <sap:WorkflowViewStateService.ViewState>
@@ -135,14 +129,7 @@
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
-          <Assign DisplayName="Update Current Row" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="Assign_1">
-            <Assign.To>
-              <OutArgument x:TypeArguments="sd:DataRow">[out_stockRow]</OutArgument>
-            </Assign.To>
-            <Assign.Value>
-              <InArgument x:TypeArguments="sd:DataRow">[in_dtFilteredStock.Rows(io_rowIndex)]</InArgument>
-            </Assign.Value>
-          </Assign>
+          <ui:LogMessage DisplayName="Log Current Row" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="LogMessage_6" Level="Info" Message="[$&quot;Going to Row {io_rowIndex}&quot;]" />
           <Assign sap2010:Annotation.AnnotationText="The purpose of this variable is to use it for transition condition (Either there are still items to update or no items left)" DisplayName="Update hasItem" sap:VirtualizedContainerService.HintSize="416,227" sap2010:WorkflowViewState.IdRef="Assign_3">
             <Assign.To>
               <OutArgument x:TypeArguments="x:Boolean">[out_hasItem]</OutArgument>
