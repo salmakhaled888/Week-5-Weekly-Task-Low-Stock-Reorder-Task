@@ -88,7 +88,7 @@
       <AssemblyReference>UiPath.Workflow</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <StateMachine InitialState="{x:Reference __ReferenceID3}" DisplayName="Main" sap:VirtualizedContainerService.HintSize="1364,630" sap2010:WorkflowViewState.IdRef="StateMachine_1">
+  <StateMachine InitialState="{x:Reference __ReferenceID3}" DisplayName="Main" sap:VirtualizedContainerService.HintSize="1364,443" sap2010:WorkflowViewState.IdRef="StateMachine_1">
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -98,7 +98,7 @@
         <av:PointCollection x:Key="ConnectorLocation">620,85 620,135</av:PointCollection>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <State x:Name="__ReferenceID3" DisplayName="Init State" sap:VirtualizedContainerService.HintSize="498,2927.9999999999995" sap2010:WorkflowViewState.IdRef="State_1">
+    <State x:Name="__ReferenceID3" DisplayName="Init State" sap:VirtualizedContainerService.HintSize="150,60" sap2010:WorkflowViewState.IdRef="State_1">
       <State.Entry>
         <TryCatch DisplayName="Try Catch" sap:VirtualizedContainerService.HintSize="452,2533" sap2010:WorkflowViewState.IdRef="TryCatch_3">
           <TryCatch.Try>
@@ -244,14 +244,14 @@
                 <Transition DisplayName="Still Has Items" sap:VirtualizedContainerService.HintSize="450,494" sap2010:WorkflowViewState.IdRef="Transition_5">
                   <sap:WorkflowViewStateService.ViewState>
                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                      <av:PointCollection x:Key="ConnectorLocation">417,287 447.00000000000006,287 447.00000000000006,390 407,390</av:PointCollection>
+                      <av:PointCollection x:Key="ConnectorLocation">417,287 447,287 447,390 407,390</av:PointCollection>
                       <x:Int32 x:Key="SrcConnectionPointIndex">32</x:Int32>
                       <x:Int32 x:Key="DestConnectionPointIndex">36</x:Int32>
                     </scg:Dictionary>
                   </sap:WorkflowViewStateService.ViewState>
                   <Transition.Condition>[hasItem]</Transition.Condition>
                   <Transition.To>
-                    <State x:Name="__ReferenceID2" DisplayName="Update Row's Cost, Order Qty &amp; Sttus" sap:VirtualizedContainerService.HintSize="152,60" sap2010:WorkflowViewState.IdRef="State_4">
+                    <State x:Name="__ReferenceID2" DisplayName="Update Row's Cost, Order Qty &amp; Status" sap:VirtualizedContainerService.HintSize="152,60" sap2010:WorkflowViewState.IdRef="State_4">
                       <State.Entry>
                         <Sequence sap:VirtualizedContainerService.HintSize="650,614" sap2010:WorkflowViewState.IdRef="Sequence_34">
                           <Sequence.Variables>
@@ -332,14 +332,14 @@
                 <Transition DisplayName="Finished Items" sap:VirtualizedContainerService.HintSize="450,494" sap2010:WorkflowViewState.IdRef="Transition_6">
                   <sap:WorkflowViewStateService.ViewState>
                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                      <av:PointCollection x:Key="ConnectorLocation">417,272 867.5,272 867.5,400</av:PointCollection>
+                      <av:PointCollection x:Key="ConnectorLocation">417,272 867.95,272 867.95,400</av:PointCollection>
                       <x:Int32 x:Key="SrcConnectionPointIndex">12</x:Int32>
                       <x:Int32 x:Key="DestConnectionPointIndex">10</x:Int32>
                     </scg:Dictionary>
                   </sap:WorkflowViewStateService.ViewState>
                   <Transition.Condition>[Not hasItem]</Transition.Condition>
                   <Transition.To>
-                    <State x:Name="__ReferenceID1" DisplayName="End of Process" sap:VirtualizedContainerService.HintSize="498,708" sap2010:WorkflowViewState.IdRef="State_3" IsFinal="True">
+                    <State x:Name="__ReferenceID1" DisplayName="End of Process" sap:VirtualizedContainerService.HintSize="153,60" sap2010:WorkflowViewState.IdRef="State_3" IsFinal="True">
                       <State.Entry>
                         <If Condition="[initOK]" DisplayName="Check Init Status" sap:VirtualizedContainerService.HintSize="452,593" sap2010:WorkflowViewState.IdRef="If_2">
                           <If.Then>
@@ -372,7 +372,7 @@
                       <sap:WorkflowViewStateService.ViewState>
                         <scg:Dictionary x:TypeArguments="x:String, x:Object">
                           <av:Point x:Key="ShapeLocation">845,400</av:Point>
-                          <av:Size x:Key="ShapeSize">150,60</av:Size>
+                          <av:Size x:Key="ShapeSize">153,60</av:Size>
                           <x:Boolean x:Key="IsPinned">False</x:Boolean>
                         </scg:Dictionary>
                       </sap:WorkflowViewStateService.ViewState>
@@ -386,7 +386,7 @@
         <Transition DisplayName="Init Failed" sap:VirtualizedContainerService.HintSize="450,494" sap2010:WorkflowViewState.IdRef="Transition_3">
           <sap:WorkflowViewStateService.ViewState>
             <scg:Dictionary x:TypeArguments="x:String, x:Object">
-              <av:PointCollection x:Key="ConnectorLocation">635,195 635,225 905,225 905,400</av:PointCollection>
+              <av:PointCollection x:Key="ConnectorLocation">635,195 635,225 906.2,225 906.2,400</av:PointCollection>
               <x:Int32 x:Key="SrcConnectionPointIndex">47</x:Int32>
               <x:Int32 x:Key="DestConnectionPointIndex">30</x:Int32>
             </scg:Dictionary>
