@@ -1,0 +1,19 @@
+# UiPath Studio local cache & environment folders
+**/.local/
+**/.settings/
+**/.objects/
+**/.tmh/
+**/.entities/
+
+# Runtime outputs & screenshots (e.g., REFramework)
+**/Exception_Screenshots/
+*.screenshot
+
+# Logs & temporary files
+**/*.log
+*.xaml.local
+
+.screenshots/
+.storage/
+
+.project/PackageBindingsMetadata.json
