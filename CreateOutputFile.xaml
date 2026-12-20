@@ -126,7 +126,7 @@
       <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="CreateOutputFile" sap:VirtualizedContainerService.HintSize="1399,1171" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="CreateOutputFile" sap:VirtualizedContainerService.HintSize="1358,1171" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -167,6 +167,6 @@
       </ueab:ExcelProcessScopeX.Body>
     </ueab:ExcelProcessScopeX>
     <ui:LogMessage DisplayName="Log Success of Reorder List Creation" sap:VirtualizedContainerService.HintSize="488,175" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[&quot;Successfully Created Reorder List File&quot;]" />
-    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="488,166" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Info" Message="[$&quot;{in_dtLowProducts.Rows.Count} low products . Ordered total {in_dtLowProducts.AsEnumerable.Where(Function(r) r(&quot;Status&quot;).Equals(&quot;Ordered&quot;)).Sum(Function(r) CDec(r(&quot;Cost&quot;))).ToString(&quot;N2&quot;)} EGP . {in_dtLowProducts.AsEnumerable.Count(Function(r) r(&quot;Status&quot;).Equals(&quot;Needs approval&quot;))} need approval&quot;]" />
+    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="488,166" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Info" Message="[$&quot;{in_dtLowProducts.Rows.Count} low products · Ordered total {in_dtLowProducts.AsEnumerable.Where(Function(r) r(&quot;Status&quot;).Equals(&quot;Ordered&quot;)).Sum(Function(r) CDec(r(&quot;Cost&quot;))).ToString(&quot;N2&quot;)} EGP · {in_dtLowProducts.AsEnumerable.Count(Function(r) r(&quot;Status&quot;).Equals(&quot;Needs approval&quot;))} need approval&quot;]" />
   </Sequence>
 </Activity>
